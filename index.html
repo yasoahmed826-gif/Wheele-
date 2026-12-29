@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجلة الحظ الرومانسية 🎡❤️</title>
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        @import url('https://googleapis.com');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #590d22;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(201, 24, 74, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid #ffb3c1;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #c9184a;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: #800f2f;
+            margin-bottom: 25px;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 315px;
+            height: 315px;
+            margin: 0 auto 25px auto;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 32px solid #c9184a;
+            z-index: 10;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(89, 13, 34, 0.25);
+            border: 6px solid #fff;
+            transition: transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 45px;
+            height: 45px;
+            background: #fff;
+            border-radius: 50%;
+            border: 4px solid #c9184a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        button#spin-btn {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+            transition: transform 0.2s, opacity 0.2s;
+            width: 100%;
+        }
+
+        button#spin-btn:active {
+            transform: scale(0.96);
+        }
+
+        button#spin-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(89, 13, 34, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 360px;
+            width: 100%;
+            border: 3px solid #ff4d6d;
+            animation: popIn 0.4s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: #c9184a;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .prize-text {
+            font-size: 26px;
+            font-weight: 800;
+            color: #590d22;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px dashed #ff4d6d;
+        }
+
+        .close-btn {
+            background: #590d22;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>عجلة الحظ بتاعتنا 🎡💘</h1>
+        <p class="subtitle">لفي العجلة وشوفي حظك هيطلع إيه النهاردة!</p>
+
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheel" width="420" height="420"></canvas>
+            <div class="center-circle">❤️</div>
+        </div>
+
+        <button id="spin-btn" onclick="spinWheel()">لفي العجلة 🎲</button>
+    </div>
+
+    <div id="result-modal">
+        <div class="modal-content">
+            <h2>مبروووك كسبتي 🎉❤️</h2>
+            <div class="prize-text" id="prize-display"></div>
+            <p style="font-size: 14px; color: #800f2f; margin-bottom: 20px;">خدي سكرين شوت وابعتيهالي حالاً 📸</p>
+            <button class="close-btn" onclick="closeModal()">تمام يا روحي ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const options = [
+            "خروجة على ذوقك 🚗",
+            "عزومة على البركة 🍽️",
+            "كتاكيتو 🍫",
+            "طلب مجاب فوراً 🧞‍♂️",
+            "اعترف اعتراف 🤫",
+            "مكالمة سهر للصبح 📞",
+            "رسالة حب طويلة 💌",
+            "لفة كمان 🔄",
+            "فيلم نختاره سوا 🎬",
+            "صورة جديدة لينا 📸"
+        ];
+
+        const colors = [
+            "#ff4d6d", "#ff8fa3", "#c9184a", "#ffb3c1", "#ff758f",
+            "#a4133c", "#ff4d6d", "#ffccd5", "#e01e37", "#ff8fa3"
+        ];
+
+        const textColors = [
+            "#ffffff", "#590d22", "#ffffff", "#590d22", "#ffffff",
+            "#ffffff", "#ffffff", "#590d22", "#ffffff", "#590d22"
+        ];
+
+        const canvas = document.getElementById("wheel");
+        const ctx = canvas.getContext("2d");
+        const numOptions = options.length;
+        const arcSize = (2 * Math.PI) / numOptions;
+        let currentRotation = 0;
+
+        function drawWheel() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2;
+
+            for (let i = 0; i < numOptions; i++) {
+                const angle = i * arcSize - Math.PI / 2;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
+                ctx.closePath();
+                ctx.fillStyle = colors[i];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#ffffff";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle + arcSize / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = textColors[i];
+                ctx.font = "bold 15px Cairo, sans-serif";
+                ctx.fillText(options[i], radius - 20, 5);
+                ctx.restore();
+            }
+        }
+
+        drawWheel();
+
+        function spinWheel() {
+            const btn = document.getElementById("spin-btn");
+            btn.disabled = true;
+
+            const randomExtraDeg = Math.floor(Math.random() * 360);
+            const totalSpin = 360 * 6 + randomExtraDeg;
+            currentRotation += totalSpin;
+
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                const actualDeg = currentRotation % 360;
+                const sliceDeg = 360 / numOptions;
+                const winningIndex = Math.floor(((360 - actualDeg) % 360) / sliceDeg);
+                
+                showResult(options[winningIndex]);
+                btn.disabled = false;
+            }, 4600);
+        }
+
+        function showResult(prize) {
+            document.getElementById("prize-display").innerText = prize;
+            document.getElementById("result-modal").style.display = "flex";
+            
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function closeModal() {
+            document.getElementById("result-modal").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
